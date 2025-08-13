@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liberdade Financeira em 30 Dias</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #fff;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: white;
+            position: relative;
+            page-break-after: always;
+            overflow: hidden;
+        }
+
+        .page:last-child {
+            page-break-after: avoid;
+        }
+
+        /* CAPA */
+        .cover {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #3b82f6 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 60px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            background-size: 50px 50px;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(-50px) translateY(-50px); }
+        }
+
+        .cover-header {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .cover-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.1;
+        }
+
+        .cover-subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .cover-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            z-index: 2;
+        }
+
+        .financial-icons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 400px;
+        }
+
+        .icon-box {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .icon-box svg {
+            width: 50px;
+            height: 50px;
+            fill: white;
+            margin-bottom: 10px;
+        }
+
+        .cover-footer {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .author {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* PÁGINA DE DIREITOS */
+        .copyright-page {
+            padding: 80px 60px;
+            background: #fafafa;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .copyright-content {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .copyright-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .copyright-text {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* ÍNDICE */
+        .table-of-contents {
+            padding: 60px 50px;
+        }
+
+        .toc-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .toc-section {
+            margin-bottom: 30px;
+        }
+
+        .toc-week {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2a5298;
+            margin-bottom: 15px;
+            padding: 10px 0;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            font-size: 1rem;
+            color: #4b5563;
+            border-bottom: 1px dotted #d1d5db;
+        }
+
+        .toc-item:hover {
+            background: #f8fafc;
+            color: #1e3c72;
+        }
+
+        .page-number {
+            font-weight: 500;
+            color: #6b7280;
+        }
+
+        /* PÁGINAS DE CONTEÚDO */
+        .content-page {
+            padding: 60px 50px 80px;
+            position: relative;
+        }
+
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #e5e7eb;
+        }
+
+        .chapter-number {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .chapter-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .chapter-subtitle {
+            font-size: 1.2rem;
+            color: #6b7280;
+            font-weight: 400;
+        }
+
+        .content-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2a5298;
+            margin-bottom: 20px;
+            padding-left: 20px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .day-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e3c72;
+            margin: 30px 0 15px;
+            padding: 15px 20px;
+            background: linear-gradient(90deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-left: 5px solid #3b82f6;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .objective-box {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .objective-box strong {
+            color: #d97706;
+        }
+
+        .activities-list {
+            background: #f0f9ff;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .activities-list h4 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .activities-list ol, .activities-list ul {
+            margin-left: 20px;
+        }
+
+        .activities-list li {
+            margin: 8px 0;
+            color: #374151;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border: 1px solid #3b82f6;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '💡';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: #3b82f6;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .quote-box {
+            background: #f8fafc;
+            border-left: 5px solid #10b981;
+            padding: 20px 25px;
+            margin: 25px 0;
+            font-style: italic;
+            position: relative;
+        }
+
+        .quote-box::before {
+            content: '"';
+            font-size: 4rem;
+            color: #10b981;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            opacity: 0.3;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .image-placeholder {
+            background: linear-gradient(45deg, #f3f4f6 25%, transparent 25%), 
+                        linear-gradient(-45deg, #f3f4f6 25%, transparent 25%), 
+                        linear-gradient(45deg, transparent 75%, #f3f4f6 75%), 
+                        linear-gradient(-45deg, transparent 75%, #f3f4f6 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            border: 2px dashed #d1d5db;
+            border-radius: 10px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            color: #6b7280;
+            font-style: italic;
+        }
+
+        /* RODAPÉ */
+        .footer {
+            position: absolute;
+            bottom: 30px;
+            left: 50px;
+            right: 50px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .footer-brand {
+            display: none;
+        }
+
+        .footer-page {
+            background: #3b82f6;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* ELEMENTOS VISUAIS FINANCEIROS */
+        .financial-visual {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .coins {
+            display: inline-flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .coin {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #f59e0b, #d97706);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .growth-arrow {
+            display: inline-block;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 30px solid #10b981;
+            margin: 20px;
+            position: relative;
+        }
+
+        .growth-arrow::after {
+            content: '';
+            position: absolute;
+            left: -10px;
+            bottom: -35px;
+            width: 20px;
+            height: 4px;
+            background: #10b981;
+        }
+
+        /* MEDIA QUERIES PARA IMPRESSÃO */
+        @media print {
+            .page {
+                width: 210mm;
+                height: 297mm;
+                margin: 0;
+                page-break-after: always;
+            }
+            
+            .page:last-child {
+                page-break-after: avoid;
+            }
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .page {
+                width: 100%;
+                min-height: 100vh;
+                padding: 20px;
+            }
+            
+            .cover-title {
+                font-size: 2.5rem;
+            }
+            
+            .financial-icons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- CAPA -->
+    <div class="page cover">
+        <div class="cover-header">
+            <h1 class="cover-title">LIBERDADE<br>FINANCEIRA<br>EM 30 DIAS</h1>
+            <p class="cover-subtitle">Guia Rápido de Orçamento, Investimentos e Renda Extra</p>
+        </div>
+        
+        <div class="cover-visual">
+            <div class="financial-icons">
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    <div>Organização</div>
+                </div>
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+                    </svg>
+                    <div>Renda Extra</div>
+                </div>
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+                    </svg>
+                    <div>Investimentos</div>
+                </div>
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7 14c-1.66 0-3 1.34-3 3 0 1.31-1.16 2-2 2 .92 1.22 2.49 2 4 2 2.21 0 4-1.79 4-4 0-1.66-1.34-3-3-3zm13.71-9.37l-1.34-1.34c-.39-.39-1.02-.39-1.41 0L9 12.25 11.75 15l8.96-8.96c.39-.39.39-1.02 0-1.41z"/>
+                    </svg>
+                    <div>Metas</div>
+                </div>
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    <div>Sucesso</div>
+                </div>
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
+                    </svg>
+                    <div>Crescimento</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cover-footer">
+            <div class="author">Por: José Carlos Angelo Romeiro</div>
+            <div class="tagline">Transforme sua vida financeira em apenas um mês</div>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE DIREITOS AUTORAIS -->
+    <div class="page copyright-page">
+        <div class="copyright-content">
+            <h2 class="copyright-title">Direitos Autorais</h2>
+            
+            <div class="copyright-text">
+                <strong>Liberdade Financeira em 30 Dias</strong><br>
+                Guia Rápido de Orçamento, Investimentos e Renda Extra
+            </div>
+            
+            <div class="copyright-text">
+                <strong>Primeira Edição:</strong> 2025<br>
+                <strong>Autor:</strong> José Carlos Angelo Romeiro<br>
+                <strong>Editor:</strong> Progeon
+            </div>
+            
+            <div class="copyright-text">
+                © 2025 - Todos os direitos reservados. Nenhuma parte desta publicação pode ser reproduzida, distribuída ou transmitida de qualquer forma ou por qualquer meio, incluindo fotocópia, gravação ou outros métodos eletrônicos ou mecânicos, sem a prévia autorização por escrito do editor, exceto no caso de breves citações incorporadas em críticas e certas outras utilizações não comerciais permitidas pela lei de direitos autorais.
+            </div>
+            
+            <div class="copyright-text">
+                <strong>Aviso Legal:</strong> As informações contidas neste ebook são apenas para fins educacionais e informativos. O autor e o editor não se responsabilizam por quaisquer perdas financeiras que possam resultar do uso das informações aqui contidas. Sempre consulte um profissional financeiro qualificado antes de tomar decisões de investimento.
+            </div>
+            
+            <div class="copyright-text">
+                <strong>Contato:</strong> satdigital2010@gmail.com
+            </div>
+        </div>
+    </div>
+
+    <!-- ÍNDICE -->
+    <div class="page">
+        <div class="table-of-contents">
+            <h2 class="toc-title">ÍNDICE</h2>
+            
+            <div class="toc-section">
+                <div class="toc-item">
+                    <span><strong>INTRODUÇÃO</strong></span>
+                    <span class="page-number">4</span>
+                </div>
+                <div class="toc-item">
+                    <span>Por que 30 dias?</span>
+                    <span class="page-number">4</span>
+                </div>
+                <div class="toc-item">
+                    <span>Como usar este guia</span>
+                    <span class="page-number">4</span>
+                </div>
+                <div class="toc-item">
+                    <span>Mindset para a liberdade financeira</span>
+                    <span class="page-number">5</span>
+                </div>
+            </div>
+
+            <div class="toc-section">
+                <div class="toc-week">SEMANA 1 - ORGANIZANDO SUAS FINANÇAS (Dias 1-7)</div>
+                <div class="toc-item">
+                    <span>Dia 1: Diagnóstico financeiro completo</span>
+                    <span class="page-number">6</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 2: Criando seu orçamento pessoal</span>
+                    <span class="page-number">7</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 3: Eliminando gastos desnecessários</span>
+                    <span class="page-number">8</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 4: Organizando dívidas e negociações</span>
+                    <span class="page-number">9</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 5: Criando um fundo de emergência</span>
+                    <span class="page-number">10</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 6: Escolhendo ferramentas de controle</span>
+                    <span class="page-number">11</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 7: Revisão e ajustes da primeira semana</span>
+                    <span class="page-number">12</span>
+                </div>
+            </div>
+
+            <div class="toc-section">
+                <div class="toc-week">SEMANA 2 - CONSTRUINDO RENDA EXTRA (Dias 8-14)</div>
+                <div class="toc-item">
+                    <span>Dia 8: Identificando suas habilidades monetizáveis</span>
+                    <span class="page-number">13</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 9: Freelancing e trabalhos online</span>
+                    <span class="page-number">14</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 10: Vendas online e e-commerce</span>
+                    <span class="page-number">15</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 11: Monetizando hobbies e talentos</span>
+                    <span class="page-number">16</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 12: Renda passiva: primeiros passos</span>
+                    <span class="page-number">17</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 13: Networking e parcerias</span>
+                    <span class="page-number">18</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 14: Estruturando múltiplas fontes de renda</span>
+                    <span class="page-number">19</span>
+                </div>
+            </div>
+
+            <div class="toc-section">
+                <div class="toc-week">SEMANA 3 - INVESTIMENTOS INTELIGENTES (Dias 15-21)</div>
+                <div class="toc-item">
+                    <span>Dia 15: Fundamentos dos investimentos</span>
+                    <span class="page-number">20</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 16: Perfil de investidor e objetivos</span>
+                    <span class="page-number">21</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 17: Renda fixa: CDB, LCI, LCA</span>
+                    <span class="page-number">22</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 18: Tesouro Direto e IPCA+</span>
+                    <span class="page-number">23</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 19: Fundos de investimento</span>
+                    <span class="page-number">24</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 20: Ações: primeiros passos</span>
+                    <span class="page-number">25</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 21: Diversificação da carteira</span>
+                    <span class="page-number">26</span>
+                </div>
+            </div>
+
+            <div class="toc-section">
+                <div class="toc-week">SEMANA 4 - ACELERAÇÃO E MANUTENÇÃO (Dias 22-30)</div>
+                <div class="toc-item">
+                    <span>Dia 22: Otimizando seus investimentos</span>
+                    <span class="page-number">27</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 23: Reinvestimento e juros compostos</span>
+                    <span class="page-number">28</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 24: Planejamento tributário básico</span>
+                    <span class="page-number">29</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 25: Educação financeira contínua</span>
+                    <span class="page-number">30</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 26: Metas de longo prazo</span>
+                    <span class="page-number">31</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 27: Proteção patrimonial e seguros</span>
+                    <span class="page-number">32</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 28: Avaliação dos 30 dias</span>
+                    <span class="page-number">33</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 29: Plano para os próximos 90 dias</span>
+                    <span class="page-number">34</span>
+                </div>
+                <div class="toc-item">
+                    <span>Dia 30: Celebração e próximos passos</span>
+                    <span class="page-number">35</span>
+                </div>
+            </div>
+
+            <div class="toc-section">
+                <div class="toc-item">
+                    <span><strong>RECURSOS EXTRAS</strong></span>
+                    <span class="page-number">36</span>
+                </div>
+                <div class="toc-item">
+                    <span>Planilhas e templates</span>
+                    <span class="page-number">36</span>
+                </div>
+                <div class="toc-item">
+                    <span>Aplicativos recomendados</span>
+                    <span class="page-number">37</span>
+                </div>
+                <div class="toc-item">
+                    <span>Links úteis</span>
+                    <span class="page-number">38</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">3</div>
+        </div>
+    </div>
+
+    <!-- INTRODUÇÃO -->
+    <div class="page content-page">
+        <div class="chapter-header">
+            <div class="chapter-number">Capítulo 01</div>
+            <h1 class="chapter-title">INTRODUÇÃO</h1>
+            <p class="chapter-subtitle">Prepare-se para transformar sua vida financeira</p>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">Por que 30 dias?</h2>
+            <p>A liberdade financeira não acontece da noite para o dia, mas você pode dar <strong>passos significativos em apenas 30 dias</strong>. Este guia foi estruturado para que você desenvolva hábitos sustentáveis e veja resultados práticos em um mês.</p>
+            
+            <div class="highlight-box">
+                <h4>💡 Fato Científico</h4>
+                <p>Pesquisas mostram que levamos entre 21 a 66 dias para formar um novo hábito. Com 30 dias de prática consistente, você estará no caminho certo para transformar sua relação com o dinheiro.</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">30</div>
+                    <div class="stat-label">Dias de Transformação</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Semanas Estruturadas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Foco em Resultados</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">Como usar este guia</h2>
+            <p>Cada dia tem uma tarefa específica que deve ser completada. <strong>Dedique pelo menos 1 hora por dia</strong> às atividades propostas. Não pule etapas - cada dia constrói sobre o anterior.</p>
+            
+            <div class="activities-list">
+                <h4>📋 Metodologia de Sucesso:</h4>
+                <ol>
+                    <li><strong>Leia</strong> o conteúdo do dia com atenção</li>
+                    <li><strong>Execute</strong> todas as atividades propostas</li>
+                    <li><strong>Registre</strong> seus resultados e progresso</li>
+                    <li><strong>Aplique</strong> o aprendizado no dia seguinte</li>
+                    <li><strong>Revise</strong> semanalmente seus avanços</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">Mindset para a liberdade financeira</h2>
+            
+            <div class="quote-box">
+                "Liberdade financeira significa ter dinheiro trabalhando para você, não o contrário. É sobre criar sistemas que geram renda e crescem seu patrimônio automaticamente."
+            </div>
+            
+            <p>Antes de começar, é fundamental entender que <strong>liberdade financeira</strong> não é sobre ter muito dinheiro, mas sobre ter <strong>controle total</strong> sobre suas finanças e <strong>múltiplas fontes de renda</strong> que trabalham independentemente do seu tempo.</p>
+            
+            <div class="financial-visual">
+                <div class="coins">
+                    <div class="coin">$</div>
+                    <div class="growth-arrow"></div>
+                    <div class="coin">$$</div>
+                    <div class="growth-arrow"></div>
+                    <div class="coin">$$$</div>
+                </div>
+                <p><em>Crescimento financeiro progressivo e sustentável</em></p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">4</div>
+        </div>
+    </div>
+
+    <!-- SEMANA 1 - PÁGINA INICIAL -->
+    <div class="page content-page">
+        <div class="chapter-header">
+            <div class="chapter-number">Semana 01</div>
+            <h1 class="chapter-title">ORGANIZANDO SUAS FINANÇAS</h1>
+            <p class="chapter-subtitle">Dias 1-7: Construindo uma base sólida para o sucesso</p>
+        </div>
+        
+        <div class="content-section">
+            <div class="image-placeholder">
+                <img src="assets/4eTBxk490uyi-CAF.webp" alt="Organização Financeira" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+            </div>
+            
+            <p>A primeira semana é <strong>crucial</strong> para estabelecer as fundações do seu sucesso financeiro. Você vai fazer um diagnóstico completo da sua situação atual, criar um orçamento eficiente e eliminar vazamentos financeiros que estão impedindo seu crescimento.</p>
+            
+            <div class="highlight-box">
+                <h4>🎯 Objetivo da Semana</h4>
+                <p>Ao final dos 7 dias, você terá total clareza sobre sua situação financeira atual, um orçamento funcionando e pelo menos R$ 200-500 de economia mensal identificada.</p>
+            </div>
+        </div>
+        
+        <div class="day-title">DIA 1: DIAGNÓSTICO FINANCEIRO COMPLETO</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Conhecer exatamente sua situação financeira atual.
+        </div>
+        
+        <div class="activities-list">
+            <h4>📊 Atividades do Dia:</h4>
+            <ol>
+                <li>Liste todas as suas fontes de renda</li>
+                <li>Anote todos os gastos dos últimos 3 meses</li>
+                <li>Calcule seu patrimônio líquido (bens - dívidas)</li>
+                <li>Identifique padrões de gastos</li>
+            </ol>
+        </div>
+        
+        <div class="activities-list">
+            <h4>🛠️ Ferramentas necessárias:</h4>
+            <ul>
+                <li>Planilha de controle financeiro</li>
+                <li>Extratos bancários e cartão de crédito</li>
+                <li>Calculadora</li>
+            </ul>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Transparência Financeira</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Meses de Análise</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Gastos Ocultos</div>
+            </div>
+        </div>
+        
+        <p><strong>Resultado esperado:</strong> Um diagnóstico claro de onde você está financeiramente e quais são seus principais desafios.</p>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">5</div>
+        </div>
+    </div>
+
+    <!-- CONTINUAÇÃO SEMANA 1 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 2: CRIANDO SEU ORÇAMENTO PESSOAL</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Estabelecer um plano de gastos mensais baseado na regra 50-30-20.
+        </div>
+        
+        <div class="highlight-box">
+            <h4>📊 Regra 50-30-20</h4>
+            <ul>
+                <li><strong>50%</strong> para necessidades básicas (moradia, alimentação, transporte)</li>
+                <li><strong>30%</strong> para desejos pessoais (lazer, hobbies, compras)</li>
+                <li><strong>20%</strong> para investimentos e emergências</li>
+            </ul>
+        </div>
+        
+        <div class="activities-list">
+            <h4>✅ Atividades do Dia:</h4>
+            <ol>
+                <li>Categorize todos os seus gastos</li>
+                <li>Defina limites para cada categoria</li>
+                <li>Crie alertas para não ultrapassar os limites</li>
+                <li>Estabeleça metas de economia</li>
+            </ol>
+        </div>
+        
+        <div class="day-title">DIA 3: ELIMINANDO GASTOS DESNECESSÁRIOS</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Cortar 20% dos gastos mensais identificando e eliminando despesas supérfluas.
+        </div>
+        
+        <div class="activities-list">
+            <h4>✂️ Estratégias de Corte:</h4>
+            <ol>
+                <li>Cancele assinaturas não utilizadas</li>
+                <li>Renegocie planos de telefone e internet</li>
+                <li>Elimine taxas bancárias desnecessárias</li>
+                <li>Revise seguros e planos de saúde</li>
+                <li>Otimize gastos com alimentação</li>
+            </ol>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">R$ 200-500</div>
+                <div class="stat-label">Economia Mensal Esperada</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">20%</div>
+                <div class="stat-label">Redução de Gastos</div>
+            </div>
+        </div>
+        
+        <div class="day-title">DIA 4: ORGANIZANDO DÍVIDAS E NEGOCIAÇÕES</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Criar um plano estratégico para quitar dívidas rapidamente.
+        </div>
+        
+        <div class="highlight-box">
+            <h4>⚡ Método Avalanche (Recomendado)</h4>
+            <ol>
+                <li>Liste todas as dívidas com suas respectivas taxas de juros</li>
+                <li>Organize por taxa de juros (maior para menor)</li>
+                <li>Pague o mínimo de todas, concentre o extra na maior taxa</li>
+                <li>Negocie descontos para pagamento à vista</li>
+            </ol>
+        </div>
+        
+        <div class="activities-list">
+            <h4>🤝 Ferramentas de Negociação:</h4>
+            <ul>
+                <li>Serasa Limpa Nome</li>
+                <li>SPC Brasil</li>
+                <li>Registrato (negativados dos bancos)</li>
+                <li>Negociação direta com credores</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">6</div>
+        </div>
+    </div>
+
+    <!-- DIA 5 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 5: CRIANDO UM FUNDO DE EMERGÊNCIA</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Estabelecer uma reserva de emergência equivalente a 3-6 meses de gastos essenciais.
+        </div>
+        
+        <div class="content-section">
+            <p>O fundo de emergência é sua <strong>rede de segurança financeira</strong>. Ele protege você de imprevistos como desemprego, problemas de saúde ou reparos urgentes, evitando que você se endivide.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>💰 Calculando seu Fundo</h4>
+            <ol>
+                <li>Some apenas os gastos ESSENCIAIS mensais</li>
+                <li>Multiplique por 3 (mínimo) ou 6 (ideal)</li>
+                <li>Exemplo: R$ 2.000 essenciais × 6 = R$ 12.000</li>
+            </ol>
+        </div>
+        
+        <div class="activities-list">
+            <h4>🎯 Onde Guardar:</h4>
+            <ul>
+                <li><strong>Conta poupança:</strong> Baixo rendimento, mas segura</li>
+                <li><strong>CDB com liquidez diária:</strong> Melhor rendimento</li>
+                <li><strong>Conta digital remunerada:</strong> Praticidade</li>
+                <li><strong>Tesouro Selic:</strong> Boa rentabilidade e segurança</li>
+            </ul>
+        </div>
+        
+        <div class="quote-box">
+            <p>"Um fundo de emergência não é um investimento, é um seguro contra o inesperado."</p>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">7</div>
+        </div>
+    </div>
+
+    <!-- DIA 6 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 6: ESCOLHENDO FERRAMENTAS DE CONTROLE</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Implementar ferramentas digitais para automatizar o controle financeiro.
+        </div>
+        
+        <div class="content-section">
+            <p>As ferramentas certas tornam o controle financeiro <strong>automático e eficiente</strong>. Hoje você vai escolher e configurar os aplicativos que vão facilitar sua jornada.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>📱 Apps Recomendados (Gratuitos)</h4>
+            <ul>
+                <li><strong>Organizze:</strong> Completo para controle de gastos</li>
+                <li><strong>GuiaBolso:</strong> Conecta com bancos automaticamente</li>
+                <li><strong>Mobills:</strong> Interface intuitiva e relatórios</li>
+                <li><strong>Minhas Economias:</strong> Foco em metas financeiras</li>
+            </ul>
+        </div>
+        
+        <div class="activities-list">
+            <h4>⚙️ Configuração Essencial:</h4>
+            <ol>
+                <li>Conecte suas contas bancárias</li>
+                <li>Configure categorias de gastos</li>
+                <li>Defina limites mensais por categoria</li>
+                <li>Ative notificações de gastos</li>
+                <li>Configure lembretes de contas a pagar</li>
+            </ol>
+        </div>
+        
+        <div class="tip-box">
+            <h4>💡 Dica de Ouro</h4>
+            <p>Use a regra 50/30/20: 50% gastos essenciais, 30% gastos variáveis, 20% poupança/investimentos.</p>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">8</div>
+        </div>
+    </div>
+
+    <!-- DIA 7 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 7: REVISÃO E AJUSTES DA PRIMEIRA SEMANA</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Avaliar o progresso e fazer ajustes necessários antes da próxima fase.
+        </div>
+        
+        <div class="content-section">
+            <p>Hoje é dia de <strong>celebrar suas conquistas</strong> e fazer os ajustes finais no seu sistema financeiro antes de partir para a construção de renda extra.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>✅ Checklist da Semana</h4>
+            <ul>
+                <li>□ Diagnóstico financeiro completo</li>
+                <li>□ Orçamento mensal funcionando</li>
+                <li>□ Gastos desnecessários eliminados</li>
+                <li>□ Plano de quitação de dívidas</li>
+                <li>□ Fundo de emergência iniciado</li>
+                <li>□ Ferramentas de controle instaladas</li>
+            </ul>
+        </div>
+        
+        <div class="activities-list">
+            <h4>📊 Resultados Esperados:</h4>
+            <ul>
+                <li><strong>Economia identificada:</strong> R$ 200-500/mês</li>
+                <li><strong>Clareza total:</strong> Sobre sua situação atual</li>
+                <li><strong>Sistema funcionando:</strong> Controle automatizado</li>
+                <li><strong>Meta clara:</strong> Para fundo de emergência</li>
+            </ul>
+        </div>
+        
+        <div class="quote-box">
+            <p>"O primeiro passo para sair do buraco é parar de cavar. Você já parou!"</p>
+        </div>
+        
+        <div class="tip-box">
+            <h4>🎉 Celebre!</h4>
+            <p>Você completou a base mais importante: o controle. Na próxima semana, vamos construir renda extra!</p>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">9</div>
+        </div>
+    </div>
+
+    <!-- SEMANA 2 -->
+    <div class="page content-page">
+        <div class="chapter-header">
+            <div class="chapter-number">Semana 02</div>
+            <h1 class="chapter-title">CONSTRUINDO RENDA EXTRA</h1>
+            <p class="chapter-subtitle">Dias 8-14: Multiplicando suas fontes de renda</p>
+        </div>
+        
+        <div class="content-section">
+            <div class="image-placeholder">
+                <img src="assets/dA1AbaZGfhcYAkm5.webp" alt="Renda Extra" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+            </div>
+            
+            <p>Na segunda semana, você vai descobrir como <strong>transformar suas habilidades em dinheiro</strong> e criar múltiplas fontes de renda. O objetivo é gerar pelo menos R$ 500-1000 extras por mês.</p>
+            
+            <div class="quote-box">
+                "Não dependa apenas de uma fonte de renda. Invista para criar uma segunda fonte." - Warren Buffett
+            </div>
+        </div>
+        
+        <div class="day-title">DIA 8: IDENTIFICANDO SUAS HABILIDADES MONETIZÁVEIS</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Descobrir como transformar conhecimento e habilidades em dinheiro.
+        </div>
+        
+        <div class="activities-list">
+            <h4>🧠 Exercícios de Autoconhecimento:</h4>
+            <ol>
+                <li>Liste suas 10 principais habilidades</li>
+                <li>Identifique demandas do mercado para cada uma</li>
+                <li>Pesquise preços praticados no mercado</li>
+                <li>Calcule potencial de renda mensal</li>
+            </ol>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>💼 Categorias de Habilidades Monetizáveis</h4>
+            <ul>
+                <li><strong>Técnicas:</strong> Programação, design, marketing digital</li>
+                <li><strong>Criativas:</strong> Escrita, fotografia, música, arte</li>
+                <li><strong>Ensino:</strong> Aulas particulares, cursos online, mentoria</li>
+                <li><strong>Serviços:</strong> Consultoria, coaching, organização</li>
+            </ul>
+        </div>
+        
+        <div class="day-title">DIA 9: FREELANCING E TRABALHOS ONLINE</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Configurar perfis profissionais em plataformas de freelancing.
+        </div>
+        
+        <div class="activities-list">
+            <h4>🌐 Plataformas Principais:</h4>
+            <ul>
+                <li><strong>Upwork:</strong> Mercado internacional</li>
+                <li><strong>Freelancer.com:</strong> Global, diversas categorias</li>
+                <li><strong>Workana:</strong> Foco América Latina</li>
+                <li><strong>GetNinjas:</strong> Serviços locais</li>
+                <li><strong>99Freelas:</strong> Plataforma brasileira</li>
+            </ul>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">R$ 50-200</div>
+                <div class="stat-label">Por Projeto (Inicial)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">5-10</div>
+                <div class="stat-label">Projetos/Mês</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">R$ 500-2000</div>
+                <div class="stat-label">Renda Extra Mensal</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">12</div>
+        </div>
+    </div>
+
+    <!-- DIA 10 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 10: VENDAS ONLINE E E-COMMERCE</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Criar sua primeira loja online e começar a vender produtos ou serviços.
+        </div>
+        
+        <div class="content-section">
+            <p>O e-commerce é uma das formas mais escaláveis de gerar renda extra. Hoje você vai descobrir como <strong>criar sua loja online</strong> sem grandes investimentos.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>🛍️ Plataformas Gratuitas</h4>
+            <ul>
+                <li><strong>Mercado Livre:</strong> Maior marketplace brasileiro</li>
+                <li><strong>Shopee:</strong> Crescimento acelerado</li>
+                <li><strong>OLX:</strong> Para produtos usados</li>
+                <li><strong>Facebook Marketplace:</strong> Vendas locais</li>
+                <li><strong>Instagram Shopping:</strong> Integração com redes sociais</li>
+            </ul>
+        </div>
+        
+        <div class="activities-list">
+            <h4>💡 Ideias de Produtos:</h4>
+            <ul>
+                <li>Produtos artesanais</li>
+                <li>Roupas e acessórios</li>
+                <li>Produtos digitais (e-books, cursos)</li>
+                <li>Dropshipping (sem estoque)</li>
+                <li>Produtos usados em bom estado</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">13</div>
+        </div>
+    </div>
+
+    <!-- DIA 11 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 11: MONETIZANDO HOBBIES E TALENTOS</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Transformar suas paixões e habilidades em fontes de renda.
+        </div>
+        
+        <div class="content-section">
+            <p>Seus <strong>hobbies e talentos</strong> são oportunidades de renda disfarçadas. Hoje você vai descobrir como monetizar o que já sabe fazer.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>🎨 Talentos Monetizáveis</h4>
+            <ul>
+                <li><strong>Arte:</strong> Ilustrações, logos, arte digital</li>
+                <li><strong>Música:</strong> Aulas, apresentações, jingles</li>
+                <li><strong>Culinária:</strong> Doces, salgados, marmitas</li>
+                <li><strong>Idiomas:</strong> Aulas, tradução, interpretação</li>
+                <li><strong>Esportes:</strong> Treinos, consultoria esportiva</li>
+            </ul>
+        </div>
+        
+        <div class="activities-list">
+            <h4>💰 Estratégias de Precificação:</h4>
+            <ol>
+                <li>Pesquise concorrentes na sua região</li>
+                <li>Calcule: Material + Tempo + Margem de lucro</li>
+                <li>Comece com preços competitivos</li>
+                <li>Aumente gradualmente conforme demanda</li>
+            </ol>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">14</div>
+        </div>
+    </div>
+
+    <!-- DIA 12 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 12: RENDA PASSIVA - PRIMEIROS PASSOS</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Entender e criar suas primeiras fontes de renda passiva.
+        </div>
+        
+        <div class="content-section">
+            <p>Renda passiva é o dinheiro que <strong>trabalha enquanto você dorme</strong>. Hoje você vai conhecer estratégias práticas para começar a construir a sua.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>💸 Tipos de Renda Passiva</h4>
+            <ul>
+                <li><strong>Conteúdo Digital:</strong> E-books, cursos online</li>
+                <li><strong>Afiliação:</strong> Divulgar produtos de terceiros</li>
+                <li><strong>Aluguel de Bens:</strong> Imóveis, equipamentos</li>
+                <li><strong>Investimentos:</strong> Dividendos, juros, FIIs</li>
+                <li><strong>YouTube/Blog:</strong> Monetização por visualizações</li>
+            </ul>
+        </div>
+        
+        <div class="activities-list">
+            <h4>🚀 Ações Imediatas:</h4>
+            <ol>
+                <li>Escolha 1 tipo de renda passiva para focar</li>
+                <li>Crie conteúdo de valor na sua área</li>
+                <li>Configure links de afiliado em produtos que usa</li>
+                <li>Documente seu conhecimento em e-book</li>
+            </ol>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">15</div>
+        </div>
+    </div>
+
+    <!-- DIA 13 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 13: NETWORKING E PARCERIAS</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Construir uma rede de contatos que multiplique suas oportunidades.
+        </div>
+        
+        <div class="content-section">
+            <p>Seu <strong>networking</strong> é seu patrimônio mais valioso. Hoje você vai aprender a construir relacionamentos que geram oportunidades de negócio.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>🤝 Onde Fazer Networking</h4>
+            <ul>
+                <li><strong>LinkedIn:</strong> Rede profissional global</li>
+                <li><strong>Grupos WhatsApp:</strong> Comunidades locais</li>
+                <li><strong>Eventos presenciais:</strong> Meetups, palestras</li>
+                <li><strong>Associações profissionais:</strong> Sua área de atuação</li>
+                <li><strong>Cursos e workshops:</strong> Ambiente de aprendizado</li>
+            </ul>
+        </div>
+        
+        <div class="activities-list">
+            <h4>💼 Estratégias de Parcerias:</h4>
+            <ul>
+                <li><strong>Cross-selling:</strong> Indicar serviços complementares</li>
+                <li><strong>Joint ventures:</strong> Projetos em conjunto</li>
+                <li><strong>Programa de afiliados:</strong> Comissões por indicação</li>
+                <li><strong>Troca de serviços:</strong> Escambo profissional</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">16</div>
+        </div>
+    </div>
+
+    <!-- DIA 14 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 14: ESTRUTURANDO MÚLTIPLAS FONTES DE RENDA</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Organizar e otimizar todas suas fontes de renda para máxima eficiência.
+        </div>
+        
+        <div class="content-section">
+            <p>Ter <strong>múltiplas fontes de renda</strong> é a chave para segurança financeira. Hoje você vai estruturar um sistema sustentável de geração de renda.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>🏗️ Estrutura Ideal (Regra 3-2-1)</h4>
+            <ul>
+                <li><strong>3 fontes ativas:</strong> Trabalho principal, freelancing, vendas</li>
+                <li><strong>2 fontes passivas:</strong> Investimentos, conteúdo digital</li>
+                <li><strong>1 fonte emergencial:</strong> Reserva de skills para crises</li>
+            </ul>
+        </div>
+        
+        <div class="activities-list">
+            <h4>⏱️ Gestão do Tempo:</h4>
+            <ul>
+                <li><strong>60%:</strong> Trabalho principal</li>
+                <li><strong>25%:</strong> Renda extra ativa</li>
+                <li><strong>10%:</strong> Construção de renda passiva</li>
+                <li><strong>5%:</strong> Networking e aprendizado</li>
+            </ul>
+        </div>
+        
+        <div class="quote-box">
+            <p>"Não coloque todos os ovos numa cesta só. Diversifique suas fontes de renda."</p>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">17</div>
+        </div>
+    </div>
+
+    <!-- SEMANA 3 -->
+    <div class="page content-page">
+        <div class="chapter-header">
+            <div class="chapter-number">Semana 03</div>
+            <h1 class="chapter-title">INVESTIMENTOS INTELIGENTES</h1>
+            <p class="chapter-subtitle">Dias 15-21: Fazendo seu dinheiro trabalhar para você</p>
+        </div>
+        
+        <div class="content-section">
+            <div class="image-placeholder">
+                <img src="assets/Wn0zT39wdAfDfiiA.webp" alt="Investimentos Inteligentes" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+            </div>
+            
+            <p>Na terceira semana, você vai aprender a <strong>investir de forma inteligente</strong> e construir uma carteira diversificada que gerará renda passiva no longo prazo.</p>
+            
+            <div class="highlight-box">
+                <h4>📈 Poder dos Juros Compostos</h4>
+                <p><strong>Exemplo:</strong> R$ 1.000 investidos a 10% ao ano por 10 anos = R$ 2.594</p>
+                <p><strong>Fórmula:</strong> M = C × (1 + i)^t</p>
+            </div>
+        </div>
+        
+        <div class="day-title">DIA 15: FUNDAMENTOS DOS INVESTIMENTOS</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Entender como os investimentos funcionam e os conceitos essenciais.
+        </div>
+        
+        <div class="activities-list">
+            <h4>📚 Conceitos Essenciais:</h4>
+            <ul>
+                <li><strong>Renda Fixa:</strong> Retorno previsível e seguro</li>
+                <li><strong>Renda Variável:</strong> Retorno oscilante, maior potencial</li>
+                <li><strong>Liquidez:</strong> Facilidade para resgatar o dinheiro</li>
+                <li><strong>Juros Compostos:</strong> Dinheiro crescendo exponencialmente</li>
+                <li><strong>Inflação:</strong> Preservação do poder de compra</li>
+            </ul>
+        </div>
+        
+        <div class="day-title">DIA 16: PERFIL DE INVESTIDOR E OBJETIVOS</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Descobrir seu perfil de risco e definir objetivos de investimento.
+        </div>
+        
+        <div class="highlight-box">
+            <h4>👤 Perfis de Investidor</h4>
+            <ul>
+                <li><strong>Conservador:</strong> Prioriza segurança (60-80% renda fixa)</li>
+                <li><strong>Moderado:</strong> Equilibra risco e retorno (40-60% renda fixa)</li>
+                <li><strong>Arrojado:</strong> Aceita riscos por maiores retornos (20-40% renda fixa)</li>
+            </ul>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">R$ 1.000</div>
+                <div class="stat-label">Primeiro Investimento</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10-15%</div>
+                <div class="stat-label">Retorno Anual Esperado</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3-5</div>
+                <div class="stat-label">Tipos de Investimento</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">22</div>
+        </div>
+    </div>
+
+    <!-- DIA 17 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 17: RENDA FIXA - CDB, LCI, LCA</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Começar a investir em renda fixa com segurança e rentabilidade.
+        </div>
+        
+        <div class="content-section">
+            <p>Os investimentos de <strong>renda fixa</strong> são ideais para iniciantes. Hoje você vai conhecer as principais opções e fazer seus primeiros investimentos.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>💰 Principais Opções</h4>
+            <ul>
+                <li><strong>CDB:</strong> Certificado de Depósito Bancário</li>
+                <li><strong>LCI:</strong> Letra de Crédito Imobiliário (isenta de IR)</li>
+                <li><strong>LCA:</strong> Letra de Crédito do Agronegócio (isenta de IR)</li>
+                <li><strong>LC:</strong> Letra de Câmbio</li>
+            </ul>
+        </div>
+        
+        <div class="activities-list">
+            <h4>📊 Como Escolher:</h4>
+            <ol>
+                <li>Compare taxas entre diferentes bancos</li>
+                <li>Verifique se tem garantia do FGC</li>
+                <li>Considere o prazo de vencimento</li>
+                <li>Analise liquidez (possibilidade de resgate antecipado)</li>
+            </ol>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">23</div>
+        </div>
+    </div>
+
+    <!-- DIA 18 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 18: TESOURO DIRETO E IPCA+</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Investir no Tesouro Direto e proteger seu dinheiro da inflação.
+        </div>
+        
+        <div class="content-section">
+            <p>O <strong>Tesouro Direto</strong> é o investimento mais seguro do Brasil. Hoje você vai aprender a investir em títulos públicos.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>🏛️ Tipos de Títulos</h4>
+            <ul>
+                <li><strong>Tesouro Selic:</strong> Rende conforme a taxa básica de juros</li>
+                <li><strong>Tesouro IPCA+:</strong> Protege da inflação + juros reais</li>
+                <li><strong>Tesouro Prefixado:</strong> Taxa fixa até o vencimento</li>
+            </ul>
+        </div>
+        
+        <div class="activities-list">
+            <h4>🎯 Estratégia Recomendada:</h4>
+            <ul>
+                <li><strong>Reserva de emergência:</strong> Tesouro Selic</li>
+                <li><strong>Objetivos de longo prazo:</strong> Tesouro IPCA+ 2035</li>
+                <li><strong>Valores a partir de:</strong> R$ 30</li>
+            </ul>
+        </div>
+        
+        <div class="tip-box">
+            <h4>💡 Dica de Ouro</h4>
+            <p>Configure investimentos automáticos mensais. Mesmo R$ 100/mês fazem diferença no longo prazo.</p>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">24</div>
+        </div>
+    </div>
+
+    <!-- DIA 19 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 19: FUNDOS DE INVESTIMENTO</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Entender fundos de investimento e escolher os melhores para seu perfil.
+        </div>
+        
+        <div class="content-section">
+            <p>Os <strong>fundos de investimento</strong> permitem diversificar com pouco dinheiro. Hoje você vai aprender a escolher fundos eficientes.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>📈 Tipos de Fundos</h4>
+            <ul>
+                <li><strong>Renda Fixa:</strong> Baixo risco, rentabilidade conservadora</li>
+                <li><strong>Multimercado:</strong> Estratégias diversificadas</li>
+                <li><strong>Ações:</strong> Alto potencial, maior risco</li>
+                <li><strong>Imobiliários (FIIs):</strong> Renda mensal com imóveis</li>
+            </ul>
+        </div>
+        
+        <div class="activities-list">
+            <h4>🔍 Como Avaliar um Fundo:</h4>
+            <ol>
+                <li><strong>Taxa de administração:</strong> Máximo 1% ao ano</li>
+                <li><strong>Histórico de rentabilidade:</strong> Últimos 3-5 anos</li>
+                <li><strong>Patrimônio líquido:</strong> Mínimo R$ 50 milhões</li>
+                <li><strong>Gestor:</strong> Experiência e histórico</li>
+            </ol>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">25</div>
+        </div>
+    </div>
+
+    <!-- DIA 20 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 20: AÇÕES - PRIMEIROS PASSOS</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Fazer seus primeiros investimentos na bolsa de valores.
+        </div>
+        
+        <div class="content-section">
+            <p>As <strong>ações</strong> representam participação em empresas. Hoje você vai aprender a investir na bolsa com segurança.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>🏢 Como Começar</h4>
+            <ol>
+                <li>Abra conta em corretora (XP, Rico, Clear)</li>
+                <li>Transfira dinheiro para a conta</li>
+                <li>Escolha empresas sólidas e conhecidas</li>
+                <li>Comece com pequenos valores</li>
+            </ol>
+        </div>
+        
+        <div class="activities-list">
+            <h4>💼 Ações Recomendadas para Iniciantes:</h4>
+            <ul>
+                <li><strong>Bancos:</strong> ITUB4, BBDC4, SANB11</li>
+                <li><strong>Varejo:</strong> MGLU3, LREN3</li>
+                <li><strong>Energia:</strong> PETR4, VALE3</li>
+                <li><strong>Telecomunicações:</strong> VIVO4</li>
+            </ul>
+        </div>
+        
+        <div class="tip-box">
+            <h4>⚠️ Regra de Ouro</h4>
+            <p>Nunca invista mais que 10% do patrimônio numa única ação. Diversificação é segurança.</p>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">26</div>
+        </div>
+    </div>
+
+    <!-- DIA 21 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 21: DIVERSIFICAÇÃO DA CARTEIRA</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Criar uma carteira diversificada e equilibrada para longo prazo.
+        </div>
+        
+        <div class="content-section">
+            <p>A <strong>diversificação</strong> reduz riscos e otimiza retornos. Hoje você vai estruturar sua carteira ideal.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>🎯 Carteira Balanceada Modelo</h4>
+            <ul>
+                <li><strong>40%:</strong> Renda Fixa (CDB, Tesouro, LCI/LCA)</li>
+                <li><strong>25%:</strong> Ações brasileiras</li>
+                <li><strong>15%:</strong> Fundos Imobiliários</li>
+                <li><strong>10%:</strong> Fundos Multimercado</li>
+                <li><strong>10%:</strong> Reserva de emergência</li>
+            </ul>
+        </div>
+        
+        <div class="activities-list">
+            <h4>⚖️ Rebalanceamento:</h4>
+            <ol>
+                <li>Revise sua carteira mensalmente</li>
+                <li>Rebalanceie trimestralmente</li>
+                <li>Mantenha as proporções planejadas</li>
+                <li>Aproveite baixas para comprar mais</li>
+            </ol>
+        </div>
+        
+        <div class="quote-box">
+            <p>"Diversificação é a única refeição grátis em investimentos." - Harry Markowitz</p>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">27</div>
+        </div>
+    </div>
+
+    <!-- SEMANA 4 -->
+    <div class="page content-page">
+        <div class="chapter-header">
+            <div class="chapter-number">Semana 04</div>
+            <h1 class="chapter-title">ACELERAÇÃO E MANUTENÇÃO</h1>
+            <p class="chapter-subtitle">Dias 22-30: Otimizando e acelerando resultados</p>
+        </div>
+        
+        <div class="content-section">
+            <div class="image-placeholder">
+                <img src="assets/Pq8lZI28uYA42lAh.webp" alt="Aceleração Financeira" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+            </div>
+            
+            <p>Na quarta e última semana, você vai <strong>otimizar seus investimentos</strong>, acelerar seus resultados e criar um plano sustentável para o longo prazo.</p>
+            
+            <div class="highlight-box">
+                <h4>🚀 Aceleração Esperada</h4>
+                <p>Ao final dos 30 dias, você deve ter pelo menos <strong>R$ 2.000-10.000 investidos</strong> e múltiplas fontes de renda ativas.</p>
+            </div>
+        </div>
+        
+        <div class="day-title">DIA 22: OTIMIZANDO SEUS INVESTIMENTOS</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Maximizar a rentabilidade da sua carteira através de otimizações estratégicas.
+        </div>
+        
+        <div class="content-section">
+            <p>Agora que você tem uma carteira estruturada, é hora de <strong>otimizar para maior rentabilidade</strong> e eficiência fiscal.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>🔧 Estratégias de Otimização</h4>
+            <ul>
+                <li><strong>Home Broker premium:</strong> Melhores condições e análises</li>
+                <li><strong>Investimentos isentos:</strong> LCI/LCA, CRA/CRI</li>
+                <li><strong>Aproveitamento de quedas:</strong> Aporte em baixas</li>
+                <li><strong>Ladder de títulos:</strong> Escalonamento de vencimentos</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">28</div>
+        </div>
+    </div>
+
+    <!-- DIA 23 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 23: REINVESTIMENTO E JUROS COMPOSTOS</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Acelerar o crescimento através do poder dos juros compostos.
+        </div>
+        
+        <div class="content-section">
+            <p>Os <strong>juros compostos</strong> são a oitava maravilha do mundo. Hoje você vai configurar um sistema de reinvestimento automático.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>📊 Poder dos Juros Compostos</h4>
+            <p><strong>Exemplo:</strong> R$ 500 mensais a 10% ano por 20 anos = R$ 379.684</p>
+            <p><strong>Sem juros compostos:</strong> R$ 500 × 240 meses = R$ 120.000</p>
+            <p><strong>Diferença:</strong> R$ 259.684 de ganho extra!</p>
+        </div>
+        
+        <div class="activities-list">
+            <h4>⚙️ Automação do Reinvestimento:</h4>
+            <ol>
+                <li>Configure débito automático mensal</li>
+                <li>Reinvista todos os dividendos recebidos</li>
+                <li>Use aportes extras em 13º e férias</li>
+                <li>Aumente aportes conforme renda cresce</li>
+            </ol>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">29</div>
+        </div>
+    </div>
+
+    <!-- DIA 24 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 24: PLANEJAMENTO TRIBUTÁRIO BÁSICO</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Otimizar impostos e aumentar rentabilidade líquida.
+        </div>
+        
+        <div class="content-section">
+            <p>Um bom <strong>planejamento tributário</strong> pode aumentar significativamente seus ganhos líquidos.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>💰 Investimentos Isentos de IR</h4>
+            <ul>
+                <li><strong>LCI/LCA:</strong> Renda fixa isenta</li>
+                <li><strong>CRI/CRA:</strong> Certificados de recebíveis</li>
+                <li><strong>Poupança:</strong> Isenta mas pouco rentável</li>
+                <li><strong>FIDC:</strong> Fundos de direitos creditórios</li>
+            </ul>
+        </div>
+        
+        <div class="activities-list">
+            <h4>📋 Dicas Tributárias:</h4>
+            <ul>
+                <li>Mantenha ações por mais de 1 mês (15% → 20% IR)</li>
+                <li>Vendas até R$ 20.000/mês em ações são isentas</li>
+                <li>Declare todos investimentos no IR</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">30</div>
+        </div>
+    </div>
+
+    <!-- DIA 25 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 25: EDUCAÇÃO FINANCEIRA CONTÍNUA</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Criar um plano de estudos para evolução financeira constante.
+        </div>
+        
+        <div class="content-section">
+            <p>O mercado financeiro está sempre mudando. A <strong>educação contínua</strong> é fundamental para manter-se competitivo.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>📚 Recursos de Aprendizado</h4>
+            <ul>
+                <li><strong>Livros:</strong> "Investidor Inteligente", "Pai Rico Pai Pobre"</li>
+                <li><strong>Canais YouTube:</strong> Me Poupe, Primo Rico</li>
+                <li><strong>Podcasts:</strong> NerdCash, Café da Manhã</li>
+                <li><strong>Apps:</strong> Rico, XP Investimentos, BTG</li>
+            </ul>
+        </div>
+        
+        <div class="activities-list">
+            <h4>📅 Rotina de Estudos:</h4>
+            <ul>
+                <li><strong>15min diários:</strong> Notícias financeiras</li>
+                <li><strong>1h semanal:</strong> Estudo de novos investimentos</li>
+                <li><strong>1 livro/mês:</strong> Sobre finanças e investimentos</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">31</div>
+        </div>
+    </div>
+
+    <!-- DIA 26 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 26: METAS DE LONGO PRAZO</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Definir objetivos financeiros de 5, 10 e 20 anos.
+        </div>
+        
+        <div class="content-section">
+            <p>Metas claras de <strong>longo prazo</strong> direcionam suas decisões financeiras diárias.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>🎯 Metas por Prazo</h4>
+            <ul>
+                <li><strong>5 anos:</strong> Casa própria, carro, especialização</li>
+                <li><strong>10 anos:</strong> Independência financeira parcial</li>
+                <li><strong>20 anos:</strong> Aposentadoria antecipada</li>
+                <li><strong>30 anos:</strong> Legado para família</li>
+            </ul>
+        </div>
+        
+        <div class="activities-list">
+            <h4>💰 Cálculo de Metas:</h4>
+            <p><strong>Meta:</strong> R$ 1 milhão em 20 anos</p>
+            <p><strong>Aporte mensal necessário:</strong> R$ 1.500 (10% ao ano)</p>
+            <p><strong>Estratégia:</strong> Aumentar aportes 10% ao ano</p>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">32</div>
+        </div>
+    </div>
+
+    <!-- DIA 27 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 27: PROTEÇÃO PATRIMONIAL E SEGUROS</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Proteger seu patrimônio contra riscos e imprevistos.
+        </div>
+        
+        <div class="content-section">
+            <p>De nada adianta construir riqueza se ela não estiver <strong>protegida contra riscos</strong>.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>🛡️ Seguros Essenciais</h4>
+            <ul>
+                <li><strong>Seguro de vida:</strong> Proteção para dependentes</li>
+                <li><strong>Seguro saúde:</strong> Evita gastos médicos altos</li>
+                <li><strong>Seguro residencial:</strong> Protege bem mais valioso</li>
+                <li><strong>Seguro veicular:</strong> Obrigatório e necessário</li>
+            </ul>
+        </div>
+        
+        <div class="activities-list">
+            <h4>📊 Como Calcular Cobertura:</h4>
+            <p><strong>Seguro de vida:</strong> 10x sua renda anual</p>
+            <p><strong>Exemplo:</strong> Renda R$ 5.000/mês = Seguro R$ 600.000</p>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">33</div>
+        </div>
+    </div>
+
+    <!-- DIA 28 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 28: AVALIAÇÃO DOS 30 DIAS</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Avaliar o progresso e identificar áreas de melhoria.
+        </div>
+        
+        <div class="highlight-box">
+            <h4>✅ Checklist Completo</h4>
+            <ul>
+                <li>□ Orçamento funcionando perfeitamente</li>
+                <li>□ Dívidas organizadas e em quitação</li>
+                <li>□ Fundo emergência constituído</li>
+                <li>□ 2-3 fontes de renda extra ativas</li>
+                <li>□ Carteira de investimentos diversificada</li>
+                <li>□ R$ 2.000+ investidos</li>
+                <li>□ Seguros básicos contratados</li>
+            </ul>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">R$ 500-2000</div>
+                <div class="stat-label">Economia Mensal</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3-5</div>
+                <div class="stat-label">Fontes de Renda</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">34</div>
+        </div>
+    </div>
+
+    <!-- DIA 29 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 29: PLANO PARA OS PRÓXIMOS 90 DIAS</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Criar um plano detalhado para consolidar e expandir os resultados.
+        </div>
+        
+        <div class="highlight-box">
+            <h4>📅 Próximos 90 Dias</h4>
+            <ul>
+                <li><strong>Dias 31-60:</strong> Aumentar renda extra em 50%</li>
+                <li><strong>Dias 61-90:</strong> Dobrar valores investidos</li>
+                <li><strong>Dias 91-120:</strong> Expandir para novos investimentos</li>
+            </ul>
+        </div>
+        
+        <div class="activities-list">
+            <h4>🎯 Metas Trimestrais:</h4>
+            <ul>
+                <li>Aumentar aportes mensais em 30%</li>
+                <li>Lançar 2 novos produtos/serviços</li>
+                <li>Estudar 3 novas modalidades de investimento</li>
+                <li>Construir rede de 50 contatos profissionais</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">35</div>
+        </div>
+    </div>
+
+    <!-- DIA 30 -->
+    <div class="page content-page">
+        <div class="day-title">DIA 30: CELEBRAÇÃO E PRÓXIMOS PASSOS</div>
+        
+        <div class="objective-box">
+            <strong>Objetivo:</strong> Reconhecer conquistas e planejar o futuro financeiro.
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">R$ 500-2000</div>
+                <div class="stat-label">Renda Extra Mensal</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">R$ 1000-5000</div>
+                <div class="stat-label">Redução Gastos Anuais</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">R$ 2000-10000</div>
+                <div class="stat-label">Investimentos Iniciais</div>
+            </div>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>🎯 Próximos Marcos</h4>
+            <ul>
+                <li><strong>90 dias:</strong> R$ 5.000 investidos</li>
+                <li><strong>6 meses:</strong> R$ 15.000 investidos</li>
+                <li><strong>1 ano:</strong> R$ 50.000 investidos</li>
+                <li><strong>2 anos:</strong> R$ 150.000 investidos</li>
+                <li><strong>5 anos:</strong> R$ 500.000 investidos</li>
+            </ul>
+        </div>
+        
+        <div class="quote-box">
+            "O sucesso financeiro não é sobre o que você ganha, mas sobre o que você faz com o que ganha."
+        </div>
+        
+        <div class="content-section">
+            <div class="image-placeholder">
+                <img src="assets/bhFxLoIRW7aqUUKK.webp" alt="Sucesso Financeiro" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+            </div>
+            
+            <p style="text-align: center; font-size: 1.2rem; font-weight: 600; color: #1e3c72; margin-top: 30px;">
+                🎉 <strong>Parabéns!</strong> Você completou os 30 dias e está no caminho da liberdade financeira!
+            </p>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">9</div>
+        </div>
+    </div>
+
+    <!-- PÁGINA FINAL -->
+    <div class="page content-page">
+        <div class="chapter-header">
+            <div class="chapter-number">Conclusão</div>
+            <h1 class="chapter-title">SUA JORNADA CONTINUA</h1>
+            <p class="chapter-subtitle">O início de uma nova vida financeira</p>
+        </div>
+        
+        <div class="content-section">
+            <p>Parabéns por completar os 30 dias! Você agora possui:</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">✅</div>
+                    <div class="stat-label">Controle Total das Finanças</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">💰</div>
+                    <div class="stat-label">Múltiplas Fontes de Renda</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">📈</div>
+                    <div class="stat-label">Carteira de Investimentos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">🎯</div>
+                    <div class="stat-label">Plano para Liberdade</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">🔄</div>
+                    <div class="stat-label">Hábitos Sustentáveis</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">🧠</div>
+                    <div class="stat-label">Mindset de Crescimento</div>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>🚀 Lembre-se</h4>
+                <p>Liberdade financeira é uma <strong>jornada</strong>, não um destino. Continue aplicando os conceitos aprendidos, mantenha-se atualizado e nunca pare de investir em seu conhecimento.</p>
+            </div>
+            
+            <div class="quote-box">
+                "Sua jornada para a liberdade financeira começou agora. O futuro próspero que você sempre sonhou está ao seu alcance!"
+            </div>
+            
+            <div style="text-align: center; margin: 40px 0;">
+                <div class="financial-visual">
+                    <div class="coins">
+                        <div class="coin">💰</div>
+                        <div class="growth-arrow"></div>
+                        <div class="coin">📈</div>
+                        <div class="growth-arrow"></div>
+                        <div class="coin">🏆</div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">36</div>
+        </div>
+    </div>
+
+    <!-- RECURSOS EXTRAS -->
+    <div class="page content-page">
+        <div class="chapter-header">
+            <h1 class="chapter-title">RECURSOS EXTRAS</h1>
+            <p class="chapter-subtitle">Ferramentas e materiais complementares</p>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">📊 PLANILHAS E TEMPLATES</h2>
+            
+            <div class="highlight-box">
+                <h4>💰 Planilha de Orçamento Familiar</h4>
+                <ul>
+                    <li>Controle completo de receitas e despesas</li>
+                    <li>Categorização automática de gastos</li>
+                    <li>Gráficos de acompanhamento mensal</li>
+                    <li>Projeções de economia e investimento</li>
+                </ul>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>📈 Calculadora de Investimentos</h4>
+                <ul>
+                    <li>Simulador de juros compostos</li>
+                    <li>Comparação entre diferentes investimentos</li>
+                    <li>Calculadora de aposentadoria</li>
+                    <li>Planilha de diversificação de carteira</li>
+                </ul>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>🎯 Template de Metas Financeiras</h4>
+                <ul>
+                    <li>Definição de objetivos SMART</li>
+                    <li>Cronograma de ações</li>
+                    <li>Acompanhamento de progresso</li>
+                    <li>Celebração de conquistas</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">37</div>
+        </div>
+    </div>
+
+    <!-- APLICATIVOS RECOMENDADOS -->
+    <div class="page content-page">
+        <div class="content-section">
+            <h2 class="section-title">📱 APLICATIVOS RECOMENDADOS</h2>
+            
+            <div class="activities-list">
+                <h4>💰 Controle Financeiro:</h4>
+                <ul>
+                    <li><strong>Organizze:</strong> Interface limpa, sincronização bancária</li>
+                    <li><strong>GuiaBolso:</strong> Análise de gastos com IA</li>
+                    <li><strong>Mobills:</strong> Relatórios detalhados</li>
+                    <li><strong>Minhas Economias:</strong> Foco em objetivos</li>
+                </ul>
+            </div>
+            
+            <div class="activities-list">
+                <h4>📈 Investimentos:</h4>
+                <ul>
+                    <li><strong>XP Investimentos:</strong> Plataforma completa</li>
+                    <li><strong>Rico:</strong> Corretora digital gratuita</li>
+                    <li><strong>Clear:</strong> Home broker avançado</li>
+                    <li><strong>BTG Pactual:</strong> Research e análises</li>
+                </ul>
+            </div>
+            
+            <div class="activities-list">
+                <h4>🚀 Renda Extra:</h4>
+                <ul>
+                    <li><strong>Uber/99:</strong> Transporte privado</li>
+                    <li><strong>iFood/Rappi:</strong> Delivery de comida</li>
+                    <li><strong>Freelancer.com:</strong> Trabalhos online</li>
+                    <li><strong>GetNinjas:</strong> Serviços locais</li>
+                </ul>
+            </div>
+            
+            <div class="activities-list">
+                <h4>📚 Educação Financeira:</h4>
+                <ul>
+                    <li><strong>YouTube:</strong> Me Poupe, Primo Rico</li>
+                    <li><strong>Podcasts:</strong> NerdCash, Café da Manhã</li>
+                    <li><strong>Livros:</strong> Kindle, Audible</li>
+                    <li><strong>Cursos:</strong> Coursera, Udemy</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">38</div>
+        </div>
+    </div>
+
+    <!-- LINKS ÚTEIS -->
+    <div class="page content-page">
+        <div class="content-section">
+            <h2 class="section-title">🔗 LINKS ÚTEIS</h2>
+            
+            <div class="highlight-box">
+                <h4>🏛️ Órgãos Oficiais</h4>
+                <ul>
+                    <li><strong>Banco Central:</strong> www.bcb.gov.br</li>
+                    <li><strong>CVM:</strong> www.cvm.gov.br</li>
+                    <li><strong>Tesouro Direto:</strong> www.tesourodireto.com.br</li>
+                    <li><strong>B3:</strong> www.b3.com.br</li>
+                    <li><strong>ANBIMA:</strong> www.anbima.com.br</li>
+                </ul>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>💰 Comparadores e Ferramentas</h4>
+                <ul>
+                    <li><strong>Yubb:</strong> Comparador de investimentos</li>
+                    <li><strong>Mais Retorno:</strong> Análises e rankings</li>
+                    <li><strong>InfoMoney:</strong> Notícias e cotações</li>
+                    <li><strong>Investing.com:</strong> Dados financeiros</li>
+                    <li><strong>TradingView:</strong> Gráficos e análises</li>
+                </ul>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>📚 Educação e Conteúdo</h4>
+                <ul>
+                    <li><strong>CVM Educacional:</strong> www.investidor.gov.br</li>
+                    <li><strong>BM&FBovespa:</strong> Cursos gratuitos</li>
+                    <li><strong>ANBIMA:</strong> Certificações financeiras</li>
+                    <li><strong>FGV:</strong> Cursos online</li>
+                    <li><strong>Coursera:</strong> Especializações financeiras</li>
+                </ul>
+            </div>
+            
+            <div style="background: #1e3c72; color: white; padding: 30px; border-radius: 15px; text-align: center; margin-top: 40px;">
+                <h3 style="margin-bottom: 15px;">Contato e Suporte</h3>
+                <p>Email: satdigital2010@gmail.com</p>
+                <br>
+                <p style="font-style: italic;">Parabéns por completar sua jornada rumo à liberdade financeira!</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-brand">Liberdade Financeira em 30 Dias</div>
+            <div class="footer-page">39</div>
+        </div>
+    </div>
+
+    <script>
+        // Script para gerar PDF
+        window.print = function() {
+            window.print();
+        };
+        
+        // Adicionar funcionalidade de navegação
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Ebook "Liberdade Financeira em 30 Dias" carregado com sucesso!');
+        });
+    </script>
+</body>
+</html>
